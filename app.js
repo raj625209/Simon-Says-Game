@@ -8,14 +8,20 @@ let level =0;
 
 let h2 = document.querySelector("h2");
 
-document.addEventListener("keypress",function(){
-    if(started == false){
+function startGame() {
+    if (!started) {
         console.log("game is started");
         started = true;
         levelUp();
     }
-   
-});
+}
+
+// Desktop
+document.addEventListener("keypress", startGame);
+
+// Mobile
+document.addEventListener("touchstart", startGame);
+
 
 function gameFlash(btn){
     btn.classList.add("flash");
@@ -37,7 +43,8 @@ function levelUp(){
     level++;
     h2.innerText = `Level ${level}`;
 
-    let randIdx = Math.floor(Math.random() *3);
+    let randIdx = Math.floor(Math.random() * btns.length);
+
     let randColor = btns[randIdx];
     let randBtn = document.querySelector(`.${randColor}`);
     
@@ -82,3 +89,10 @@ function reset(){
     userSeq =[];
     level =0;
 }
+document.querySelector("#start").addEventListener("click", function () {
+    if (!started) {
+        started = true;
+        levelUp();
+    }
+});
+
